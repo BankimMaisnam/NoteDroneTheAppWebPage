@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About NoteDrone</title>
+<meta name="description" content="NoteDrone is an iPhone practice tool for musicians: note-finding drills with live pitch detection, chord drones, and looping chord progressions with scale hints.">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1d1d1f; --muted: #6e6e73; --card: #f5f7fb; --border: #e3e7ef;
+    --accent: #2f6fde; --accent-soft: #e8f0fd; --good: #1f9d55; --code: #eef1f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000; --fg: #f5f5f7; --muted: #a1a1a6; --card: #111317; --border: #23262d;
+      --accent: #66b0ff; --accent-soft: #0f2238; --good: #3ccf7a; --code: #1a1d23;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         line-height: 1.6; max-width: 860px; margin: 0 auto; padding: 24px 18px 64px;
+         background: var(--bg); color: var(--fg); }
+  header { text-align: center; padding: 32px 0 8px; }
+  header h1 { font-size: 2.4rem; margin: 0; letter-spacing: -0.02em; }
+  .tagline { color: var(--muted); font-size: 1.15rem; margin: 6px 0 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 24px 0 8px; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: 4px 12px; border-radius: 999px; font-size: 0.9rem; }
+  h2 { font-size: 1.5rem; margin-top: 2.6rem; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 1.12rem; margin: 1.4rem 0 0.4rem; }
+  a { color: var(--accent); }
+  code { background: var(--code); padding: 1px 6px; border-radius: 5px; font-size: 0.92em;
+         font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .card h3 { margin-top: 0; }
+  .card p, .card ul { margin: 0.4rem 0 0; }
+  .card ul { padding-left: 1.1rem; }
+  .emoji { font-size: 1.6rem; display: block; margin-bottom: 4px; }
+  .exercise { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+              border-radius: 10px; padding: 14px 18px; margin: 14px 0; }
+  .exercise h3 { margin-top: 0; }
+  .exercise .meta { color: var(--muted); font-size: 0.9rem; margin: -4px 0 6px; }
+  .exercise ol { margin: 0.4rem 0; padding-left: 1.3rem; }
+  .gain { color: var(--good); font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--card); }
+  .note { color: var(--muted); font-size: 0.92rem; }
+  footer { margin-top: 3rem; text-align: center; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>NoteDrone</h1>
+  <p class="tagline">Know every note on your instrument. Hear every chord in your head.</p>
+</header>
+
+<nav>
+  <a href="#what">What it is</a>
+  <a href="#features">Features</a>
+  <a href="#audience">Who it's for</a>
+  <a href="#use-cases">Use cases</a>
+  <a href="#instrument">Instrument exercises</a>
+  <a href="#theory">Theory exercises</a>
+  <a href="#routine">Sample routine</a>
+  <a href="#free-premium">Free &amp; Premium</a>
+</nav>
+
+<section id="what">
+  <h2>What is NoteDrone?</h2>
+  <p>NoteDrone is an iPhone practice companion for musicians of any instrument, including the voice.
+  It combines three tools that musicians normally juggle separately: a <strong>note-finding drill</strong> that
+  listens to you through the microphone, a <strong>chord drone</strong> for tuning and improvising, and a
+  <strong>chord-progression player</strong> that loops progressions and suggests a scale to play over them.</p>
+  <p>Everything happens on your device. Audio is analyzed in real time to detect pitch and is never recorded or
+  uploaded. The drone and metronome sounds are synthesized in code, so there are no samples to download.</p>
+</section>
+
+<section id="features">
+  <h2>The three parts of the app</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="emoji">🎯</span>
+      <h3>Practice</h3>
+      <p>A random note name appears with a countdown ring. Play or sing it on any instrument; octave doesn't matter.
+      Your note lights up <strong>green</strong> when correct and <strong>red</strong> when wrong or late.</p>
+      <ul>
+        <li>Streaks, plus a star for every 5 correct in a row</li>
+        <li>Adjustable time limit (2–10 s) or <strong>Timer Off</strong></li>
+        <li><strong>Voice</strong> and <strong>Instrument</strong> input profiles</li>
+        <li>Smart shuffle: no repeats of the last 5 notes and no chromatic runs</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="emoji">🎻</span>
+      <h3>Drone</h3>
+      <p>A sustained chord on any of the 12 roots in <strong>Major</strong>, <strong>Minor</strong>,
+      <strong>Augmented</strong> or <strong>Diminished</strong>, using a <strong>Bass</strong> or
+      <strong>String Choir</strong> sound.</p>
+      <ul>
+        <li>Tap a note on the Studio circle to set the root; chord tones light up</li>
+        <li>Optional metronome (30–240 BPM)</li>
+        <li>Separate drone and click volumes</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="emoji">🔁</span>
+      <h3>Progression</h3>
+      <p>Loops a Roman-numeral progression such as <code>I,IV,V,I</code> or <code>i,iv,V7,i</code> in any key,
+      crossfading between chords.</p>
+      <ul>
+        <li>2–16 seconds per chord</li>
+        <li>The current chord is highlighted with its real name (e.g. <code>Dm7</code>)</li>
+        <li><strong>Scale hint</strong> (e.g. <em>C Maj</em>, <em>D Dor</em>, <em>C Alt</em>)</li>
+        <li>Custom formulas with 7ths, <code>#5</code>, <code>b9</code>, <code>dim</code> and <code>m7b5</code></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="audience">
+  <h2>Who is it for?</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>Beginners on any instrument</h3>
+      <p>Guitar, bass, ukulele, piano or keyboard students who still have to stop and think "where is F♯?" Practice
+      with <strong>Timer Off</strong> builds that knowledge without pressure.</p>
+    </div>
+    <div class="card">
+      <h3>Intermediate players</h3>
+      <p>Players who know their open-position notes but get lost higher up the neck or in unfamiliar keys, and who want
+      to start improvising with confidence.</p>
+    </div>
+    <div class="card">
+      <h3>Singers and choir members</h3>
+      <p>The <strong>Voice</strong> profile tolerates vibrato and breathiness. Singing named pitches against a drone
+      builds pitch memory, relative pitch and intonation.</p>
+    </div>
+    <div class="card">
+      <h3>Strings, winds and brass</h3>
+      <p>Violin, cello, flute, sax and trumpet players can use the drone to hear and fix tuning: whether a third is
+      too wide or a fifth beats against the chord.</p>
+    </div>
+    <div class="card">
+      <h3>Improvisers and jazz students</h3>
+      <p>Looping progressions with a scale hint give you a play-along band for practising modes, chord tones and
+      altered dominants.</p>
+    </div>
+    <div class="card">
+      <h3>Music teachers</h3>
+      <p>A quick classroom or lesson warm-up, and simple homework students can do on their own: "Get three stars on
+      Practice every day" or "Improvise over <code>i,bVI,bIII,bVII</code> in A."</p>
+    </div>
+  </div>
+</section>
+
+<section id="use-cases">
+  <h2>Common use cases</h2>
+  <table>
+    <thead><tr><th>Goal</th><th>Use</th><th>How</th></tr></thead>
+    <tbody>
+      <tr><td>Learn the notes on the fretboard or keyboard</td><td>Practice</td><td>Find each prompted note quickly, in any octave.</td></tr>
+      <tr><td>Warm up before a rehearsal or lesson</td><td>Practice</td><td>Five minutes of streak-building with a short time limit.</td></tr>
+      <tr><td>Improve intonation</td><td>Drone</td><td>Hold long tones and scales against a sustained chord and listen for beating.</td></tr>
+      <tr><td>Hear chord qualities</td><td>Drone</td><td>Switch between Major, Minor, Augmented and Diminished on the same root.</td></tr>
+      <tr><td>Practise scales and modes in context</td><td>Drone, Progression</td><td>Play a mode over a drone or a progression and follow the scale hint.</td></tr>
+      <tr><td>Learn harmony and Roman numerals</td><td>Progression</td><td>See numerals resolve into real chord names in any key.</td></tr>
+      <tr><td>Build timing</td><td>Drone + Metronome</td><td>Play scales and arpeggios in time over a drone with a click.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="instrument">
+  <h2>Exercises: know your instrument</h2>
+  <p>These exercises use <strong>Practice</strong> and <strong>Drone</strong> to make note locations automatic, so
+  your hands find a note the moment you think of it.</p>
+
+  <div class="exercise">
+    <h3>1. One string at a time (guitar, bass, ukulele)</h3>
+    <p class="meta">Practice · Instrument profile · Timer Off at first</p>
+    <ol>
+      <li>Turn on <strong>Timer Off</strong> and allow yourself to play only on the low E string.</li>
+      <li>Find each prompted note on that string. Once you earn three stars in a row, move to the A string.</li>
+      <li>When all strings feel comfortable, turn Timer Off off and lower the time limit step by step, from 5 s
+      toward 2 s.</li>
+    </ol>
+    <p><span class="gain">You build:</span> instant fretboard recall instead of counting up from the nut.</p>
+  </div>
+
+  <div class="exercise">
+    <h3>2. Position lock</h3>
+    <p class="meta">Practice · any fretted or keyboard instrument</p>
+    <ol>
+      <li>Pick one hand position (for example 5th position on guitar, or one octave on piano) and stay there.</li>
+      <li>Answer every prompt without moving your hand. Every note exists in every guitar position, so there is always an answer.</li>
+      <li>Change position each day.</li>
+    </ol>
+    <p><span class="gain">You build:</span> a map of all 12 notes in any position, which is what sight-reading and improvising need.</p>
+  </div>
+
+  <div class="exercise">
+    <h3>3. Octave hunt</h3>
+    <p class="meta">Practice · Timer Off</p>
+    <ol>
+      <li>Octave doesn't matter to the app, which makes this exercise possible.</li>
+      <li>For each prompt, play the note in as many places as you can before moving on: every octave on piano, every
+      string on guitar.</li>
+      <li>Then turn the timer back on and answer each prompt using the place you found least familiar.</li>
+    </ol>
+    <p><span class="gain">You build:</span> octave shapes and full-range knowledge of the instrument.</p>
+  </div>
+
+  <div class="exercise">
+    <h3>4. Sing it, then play it (all musicians)</h3>
+    <p class="meta">Practice · switch between Voice and Instrument profiles</p>
+    <ol>
+      <li>With the <strong>Voice</strong> profile, sing each prompted note. Use a reference only when you're stuck.</li>
+      <li>Switch to <strong>Instrument</strong> and play the same session. Notice which notes you can hear in your
+      head before you play them.</li>
+    </ol>
+    <p><span class="gain">You build:</span> the link between ear and hands, the basis for playing by ear.</p>
+  </div>
+
+  <div class="exercise">
+    <h3>5. Long tones for intonation (strings, winds, brass, voice)</h3>
+    <p class="meta">Drone · String Choir · Major</p>
+    <ol>
+      <li>Set a drone on your instrument's home key, such as B♭ for trumpet or clarinet, or D for violin.</li>
+      <li>Play long tones on the root, third and fifth. A note that is slightly off produces "beats", a wobble in
+      the sound. Adjust until the sound is smooth and settled.</li>
+      <li>Then play the whole scale slowly and stop on any note that sounds rough against the chord.</li>
+    </ol>
+    <p><span class="gain">You build:</span> accurate tuning by ear, not by watching a tuner needle.</p>
+  </div>
+</section>
+
+<section id="theory">
+  <h2>Exercises: music theory you can hear</h2>
+  <p>Theory sticks when you hear it. These exercises turn intervals, chords, modes and progressions into sound.</p>
+
+  <div class="exercise">
+    <h3>6. Intervals against a drone</h3>
+    <p class="meta">Drone · Major · any root</p>
+    <ol>
+      <li>Set a C Major drone. Play each interval above C slowly: m2 (D♭), M2 (D), m3 (E♭), M3 (E), P4 (F), tritone (F♯),
+      P5 (G), m6 (A♭), M6 (A), m7 (B♭), M7 (B).</li>
+      <li>Describe each one in a word ("tense", "bright", "sad", "floating"). Those words become your ear-training memory.</li>
+      <li>Change the root and repeat until you can name an interval by its color.</li>
+    </ol>
+    <p><span class="gain">You learn:</span> interval recognition and how each scale degree feels against a chord.</p>
+  </div>
+
+  <div class="exercise">
+    <h3>7. Chord quality lab</h3>
+    <p class="meta">Drone · Studio interface</p>
+    <ol>
+      <li>Pick a root on the circle and cycle through Major → Minor → Augmented → Diminished. Watch which chord tones
+      light up and listen to what changes.</li>
+      <li>Notice the pattern: minor lowers the 3rd, augmented raises the 5th, diminished lowers both the 3rd and the 5th.</li>
+      <li>Arpeggiate each chord on your instrument over the drone, root, 3rd, 5th, up and down.</li>
+    </ol>
+    <p><span class="gain">You learn:</span> triad construction, and arpeggio shapes for all four triad types.</p>
+  </div>
+
+  <div class="exercise">
+    <h3>8. Modes over a drone</h3>
+    <p class="meta">Drone · root D · Major or Minor</p>
+    <ol>
+      <li>Over a D <strong>Minor</strong> drone, play D Dorian (D E F G A B C), then D Aeolian (with B♭), then D Phrygian
+      (with E♭ and B♭). Only one or two notes change, but the mood changes completely.</li>
+      <li>Over a D <strong>Major</strong> drone, compare D Ionian, D Lydian (G♯) and D Mixolydian (C♮).</li>
+      <li>Find the note that defines each mode's color and lean on it.</li>
+    </ol>
+    <p><span class="gain">You learn:</span> modes as sounds rather than "the white keys starting on D".</p>
+  </div>
+
+  <div class="exercise">
+    <h3>9. Roman numerals in every key</h3>
+    <p class="meta">Progression · <code>I,IV,V,I</code></p>
+    <ol>
+      <li>Play <code>I,IV,V,I</code> in C. The highlighted chord shows C, F, G, C.</li>
+      <li>Before changing the key to G, E♭ or A, predict the chord names, then check them against the highlighted names.</li>
+      <li>Play the root of each chord on your instrument as it changes, then the whole triad.</li>
+    </ol>
+    <p><span class="gain">You learn:</span> how to transpose, and the numeral system used in Nashville charts, jazz and classical analysis.</p>
+  </div>
+
+  <div class="exercise">
+    <h3>10. Follow the scale hint</h3>
+    <p class="meta">Progression · presets such as <code>I,bVII,IV,I</code>, <code>i,bII,bvii,i</code>, <code>i,iv,V7,i</code></p>
+    <ol>
+      <li>Choose <code>I,bVII,IV,I</code>. The hint suggests a scale. Improvise with it and notice how the ♭VII chord
+      gives a Mixolydian, rock feel.</li>
+      <li>Try <code>i,bII,bvii,i</code> (dark, Phrygian/flamenco color) and <code>i,iv,V7,i</code>. In the last one, the major V7
+      chord pulls you toward harmonic minor's raised 7th.</li>
+      <li>Ask yourself <em>why</em> the hint picked that scale: which chord tones does it contain?</li>
+    </ol>
+    <p><span class="gain">You learn:</span> chord–scale relationships, the core skill of improvisation.</p>
+  </div>
+
+  <div class="exercise">
+    <h3>11. Chord tones only</h3>
+    <p class="meta">Progression · <code>iM7,ii,IV7,V7</code> or a custom ii–V–I</p>
+    <ol>
+      <li>Create a custom formula such as <code>ii7,V7,IM7</code> and set 8 seconds per chord.</li>
+      <li>Improvise using <strong>only</strong> the chord tones (1, 3, 5, 7) of whichever chord is highlighted.</li>
+      <li>Then aim for the 3rd of each new chord exactly when it changes, like the 7th of Dm7 (C) moving to the 3rd of G7 (B).
+      Lower the time per chord as you improve.</li>
+    </ol>
+    <p><span class="gain">You learn:</span> voice leading and how to "make the changes" in jazz and pop soloing.</p>
+  </div>
+
+  <div class="exercise">
+    <h3>12. Explore color: altered and symmetric harmony</h3>
+    <p class="meta">Progression · advanced presets</p>
+    <ol>
+      <li>Play <code>I7#5b9,bVI,bV,I7#5b9</code>. The hint may suggest the <em>Altered</em> scale; hear how
+      ♯5 and ♭9 add tension that wants to resolve.</li>
+      <li>Try <code>I7#5,II7#5,III7#5,bV7#5</code> with the whole-tone scale, and diminished chords with the diminished
+      (half-whole) scale.</li>
+      <li>Write your own formula (up to 7 chords) and see which scale, if any, the app suggests.</li>
+    </ol>
+    <p><span class="gain">You learn:</span> tension and release, altered dominants, and symmetric scales used in jazz and film music.</p>
+  </div>
+</section>
+
+<section id="routine">
+  <h2>A sample 20-minute daily routine</h2>
+  <table>
+    <thead><tr><th>Time</th><th>Activity</th><th>Focus</th></tr></thead>
+    <tbody>
+      <tr><td>0–5 min</td><td>Practice: aim for 3 stars</td><td>Note recall (exercises 1–3)</td></tr>
+      <tr><td>5–9 min</td><td>Drone: long tones and today's scale</td><td>Intonation (exercise 5)</td></tr>
+      <tr><td>9–13 min</td><td>Drone: intervals, triads or a mode</td><td>Ear and theory (exercises 6–8)</td></tr>
+      <tr><td>13–20 min</td><td>Progression: improvise with the scale hint</td><td>Applied harmony (exercises 9–12)</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Tip: change the key every day. After 12 days you have practised in all 12 keys.</p>
+</section>
+
+<section id="free-premium">
+  <h2>Free and Premium</h2>
+  <p>NoteDrone is free to use with no time limit. A one-time <strong>Premium</strong> in-app purchase (not a
+  subscription) unlocks everything.</p>
+  <table>
+    <thead><tr><th>Area</th><th>Free</th><th>Premium</th></tr></thead>
+    <tbody>
+      <tr><td>Practice</td><td>Time per note fixed at 3 s; Timer Off unavailable</td><td>Any time limit (2–10 s) and Timer Off</td></tr>
+      <tr><td>Drone</td><td>Root C, Major</td><td>All 12 roots and all four chord types</td></tr>
+      <tr><td>Progression</td><td>First progression, root C, 5 s per chord</td><td>All presets, any key, any tempo, custom formulas</td></tr>
+      <tr><td>Settings</td><td>Everything except time per note and metronome BPM</td><td>Everything</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Some exercises above, such as other roots, Timer Off and custom progressions, need Premium.
+  Your saved settings and progressions are never deleted.</p>
+</section>
+
+<section>
+  <h2>Requirements and privacy</h2>
+  <ul>
+    <li>iPhone with iOS 17 or later.</li>
+    <li>Works with the built-in microphone, headsets and USB or line-in audio interfaces.</li>
+    <li>No accounts, ads, analytics or tracking. Audio is analyzed on the device and never recorded. See the
+    <a href="privacy-policy.html">Privacy Policy</a>.</li>
+  </ul>
+</section>
+
+<footer>
+  <p>NoteDrone: practice smarter, hear deeper.</p>
+</footer>
+
+</body>
+</html>
