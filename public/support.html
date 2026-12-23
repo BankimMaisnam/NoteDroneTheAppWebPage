@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NoteDrone Support</title>
+<meta name="description" content="Get help with NoteDrone: troubleshooting, Premium and restore purchases, and how to send feedback or contact support at admin@notedrone.com.">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1d1d1f; --muted: #6e6e73; --card: #f5f7fb; --border: #e3e7ef;
+    --accent: #2f6fde; --accent-soft: #e8f0fd; --code: #eef1f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000; --fg: #f5f5f7; --muted: #a1a1a6; --card: #111317; --border: #23262d;
+      --accent: #66b0ff; --accent-soft: #0f2238; --code: #1a1d23;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         line-height: 1.6; max-width: 860px; margin: 0 auto; padding: 24px 18px 64px;
+         background: var(--bg); color: var(--fg); }
+  header { text-align: center; padding: 32px 0 8px; }
+  header h1 { font-size: 2.4rem; margin: 0; letter-spacing: -0.02em; }
+  .tagline { color: var(--muted); font-size: 1.15rem; margin: 6px 0 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 24px 0 8px; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: 4px 12px; border-radius: 999px; font-size: 0.9rem; }
+  h2 { font-size: 1.5rem; margin-top: 2.6rem; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 1.12rem; margin: 1.4rem 0 0.4rem; }
+  a { color: var(--accent); }
+  code { background: var(--code); padding: 1px 6px; border-radius: 5px; font-size: 0.92em;
+         font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .card h3 { margin-top: 0; }
+  .card p, .card ul { margin: 0.4rem 0 0; }
+  .card ul { padding-left: 1.1rem; }
+  .contact { background: var(--accent-soft); border: 1px solid var(--border); border-radius: 14px;
+             padding: 20px 22px; margin-top: 24px; text-align: center; }
+  .contact h2 { margin: 0 0 6px; padding: 0; border: 0; font-size: 1.3rem; }
+  .contact p { margin: 0.3rem 0; }
+  .contact .email { font-size: 1.25rem; font-weight: 600; }
+  details { background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+            padding: 12px 16px; margin: 10px 0; }
+  summary { cursor: pointer; font-weight: 600; }
+  details p, details ul, details ol { margin: 0.6rem 0 0; }
+  details ul, details ol { padding-left: 1.3rem; }
+  .note { color: var(--muted); font-size: 0.92rem; }
+  footer { margin-top: 3rem; text-align: center; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>NoteDrone Support</h1>
+  <p class="tagline">We're here to help. Questions, bugs and ideas are all welcome.</p>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="#contact">Contact</a>
+  <a href="#faq">FAQ</a>
+  <a href="#troubleshooting">Troubleshooting</a>
+  <a href="#premium">Premium</a>
+  <a href="#feedback">Feedback</a>
+  <a href="privacy-policy.html">Privacy Policy</a>
+</nav>
+
+<section id="contact" class="contact">
+  <h2>Contact us</h2>
+  <p>For support or feedback, email us at</p>
+  <p class="email"><a href="mailto:admin@notedrone.com">admin@notedrone.com</a></p>
+  <p class="note">We read every message and aim to reply within a few business days.</p>
+</section>
+
+<section id="faq">
+  <h2>Frequently asked questions</h2>
+
+  <details>
+    <summary>What devices does NoteDrone support?</summary>
+    <p>NoteDrone runs on iPhone with iOS 17 or later. It works with the built-in microphone, headsets, and USB or
+    line-in audio interfaces.</p>
+  </details>
+
+  <details>
+    <summary>Does NoteDrone record my audio?</summary>
+    <p>No. Audio from the microphone is analyzed in real time on your device to detect pitch. It is never recorded,
+    saved, or uploaded. See the <a href="privacy-policy.html">Privacy Policy</a> for details.</p>
+  </details>
+
+  <details>
+    <summary>Do I need an account?</summary>
+    <p>No. There are no accounts, ads, analytics, or tracking. Your settings and custom progressions are stored only on
+    your device.</p>
+  </details>
+
+  <details>
+    <summary>Does the octave I play or sing matter?</summary>
+    <p>No. In Practice, any octave of the prompted note is accepted, so play or sing whichever is comfortable.</p>
+  </details>
+
+  <details>
+    <summary>What is the difference between the Voice and Instrument profiles?</summary>
+    <p>The <strong>Voice</strong> profile tolerates vibrato and breathiness. The <strong>Instrument</strong> profile is
+    tuned for steadier tones from guitar, piano, winds, strings and similar instruments. Choose whichever matches what
+    you are playing.</p>
+  </details>
+
+  <details>
+    <summary>How do I write a custom chord progression?</summary>
+    <p>In the Progression tab, enter a Roman-numeral formula such as <code>I,IV,V,I</code> or
+    <code>ii7,V7,IM7</code>. Formulas support 7ths, <code>#5</code>, <code>b9</code>, <code>dim</code> and
+    <code>m7b5</code>, and can have up to 7 chords. Custom formulas require Premium.</p>
+  </details>
+
+  <details>
+    <summary>Will I lose my settings if I delete the app?</summary>
+    <p>Settings and progressions are stored locally, so deleting the app removes them. Your Premium purchase is tied
+    to your Apple ID and can be restored at any time.</p>
+  </details>
+</section>
+
+<section id="troubleshooting">
+  <h2>Troubleshooting</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>The app doesn't hear me</h3>
+      <ul>
+        <li>Open iOS <strong>Settings &gt; Privacy &amp; Security &gt; Microphone</strong> and make sure NoteDrone is
+        switched on.</li>
+        <li>Check that nothing is covering the microphone and that you are in a reasonably quiet room.</li>
+        <li>If you use a headset or audio interface, confirm it is connected and selected as the input.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Notes are detected wrongly</h3>
+      <ul>
+        <li>Try the other input profile (Voice or Instrument).</li>
+        <li>Play one clear note at a time and let it ring for a moment.</li>
+        <li>Move the phone a little closer to your instrument or voice, and reduce background noise.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>I can't hear the drone or metronome</h3>
+      <ul>
+        <li>Turn up the device volume and make sure the silent switch or Silent Mode isn't muting audio.</li>
+        <li>Check the separate drone and click volume sliders in the app.</li>
+        <li>Disconnect Bluetooth or other outputs to confirm audio is going to the speaker you expect.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>The app is slow or misbehaving</h3>
+      <ul>
+        <li>Close and reopen NoteDrone, or restart your iPhone.</li>
+        <li>Update to the latest version of the app and iOS.</li>
+        <li>If the problem continues, send us a diagnostic log (see below).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="premium">
+  <h2>Premium and purchases</h2>
+  <p>NoteDrone is free to use. A one-time <strong>Premium</strong> in-app purchase (not a subscription) unlocks all
+  roots and chord types, all progressions and custom formulas, and adjustable timing.</p>
+  <details>
+    <summary>How do I restore my Premium purchase?</summary>
+    <ol>
+      <li>Make sure you are signed in to the same Apple ID used for the original purchase.</li>
+      <li>Open NoteDrone and use the <strong>Restore Purchases</strong> option in Settings.</li>
+      <li>If Premium still doesn't unlock, email us at <a href="mailto:admin@notedrone.com">admin@notedrone.com</a>.</li>
+    </ol>
+  </details>
+  <details>
+    <summary>How do I request a refund?</summary>
+    <p>Purchases are handled entirely by Apple, so refunds are requested through Apple at
+    <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>. We cannot issue refunds directly, as we
+    never receive your payment information.</p>
+  </details>
+</section>
+
+<section id="feedback">
+  <h2>Send feedback or report a problem</h2>
+  <p>Feedback shapes NoteDrone. Tell us what you love, what's confusing, or what you'd like to see next. You can use the
+  feedback option in the app, which opens your email app with the app version, iOS version and device model pre-filled,
+  or write to <a href="mailto:admin@notedrone.com">admin@notedrone.com</a> directly.</p>
+  <p>When reporting a problem, it helps to include:</p>
+  <ul>
+    <li>What you were doing and what you expected to happen.</li>
+    <li>Your iPhone model, iOS version and NoteDrone version.</li>
+    <li>The input you were using (built-in microphone, headset or audio interface).</li>
+    <li>Optionally, the diagnostic log: in the app, choose <strong>Share diagnostic log</strong> in Settings and send it
+    to us. It is never sent automatically and contains no audio or personal content.</li>
+  </ul>
+  <p class="note">We use your email address and message only to respond to you.</p>
+</section>
+
+<footer>
+  <p><a href="index.html">Home</a> · <a href="privacy-policy.html">Privacy Policy</a> ·
+  <a href="mailto:admin@notedrone.com">admin@notedrone.com</a></p>
+  <p>NoteDrone: practice smarter, hear deeper.</p>
+</footer>
+
+</body>
+</html>
