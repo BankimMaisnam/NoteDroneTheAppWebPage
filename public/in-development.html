@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In Development | NoteDrone</title>
+<meta name="description" content="See what's in development for NoteDrone and explore ideas for future features.">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1d1d1f; --muted: #6e6e73; --card: #f5f7fb; --border: #e3e7ef;
+    --accent: #2f6fde; --accent-soft: #e8f0fd;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000; --fg: #f5f5f7; --muted: #a1a1a6; --card: #111317; --border: #23262d;
+      --accent: #66b0ff; --accent-soft: #0f2238;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         line-height: 1.6; max-width: 860px; margin: 0 auto; padding: 24px 18px 64px;
+         background: var(--bg); color: var(--fg); }
+  header { text-align: center; padding: 32px 0 8px; }
+  header h1 { font-size: 2.4rem; margin: 0; letter-spacing: -0.02em; }
+  .tagline { color: var(--muted); font-size: 1.15rem; margin: 6px 0 0; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 24px 0 8px; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: 4px 12px; border-radius: 999px; font-size: 0.9rem; }
+  h2 { font-size: 1.5rem; margin-top: 2.6rem; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 1.12rem; margin: 1.4rem 0 0.4rem; }
+  a { color: var(--accent); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; }
+  .card h3 { margin-top: 0; }
+  .card p { margin: 0.4rem 0 0; }
+  footer { margin-top: 3rem; text-align: center; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>In Development</h1>
+  <p class="tagline">What's next for NoteDrone.</p>
+</header>
+
+<nav aria-label="Site navigation">
+  <a href="index.html">Home</a>
+  <a href="#in-development">In Development</a>
+  <a href="#future-ideas">Future Ideas</a>
+  <a href="support.html">Support</a>
+</nav>
+
+<main>
+<section id="in-development">
+  <h2>In Development</h2>
+  <p>We're working on bringing NoteDrone to more devices:</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Android</h3>
+      <p>An Android version of NoteDrone.</p>
+    </div>
+    <div class="card">
+      <h3>Mac</h3>
+      <p>NoteDrone support for Mac.</p>
+    </div>
+    <div class="card">
+      <h3>iPad</h3>
+      <p>NoteDrone support for iPad.</p>
+    </div>
+  </div>
+</section>
+
+<section id="future-ideas">
+  <h2>Future Ideas</h2>
+  <p>These are ideas for possible future features, not commitments or features currently in development.</p>
+  <div class="grid">
+    <div class="card">
+      <h3>Practice history</h3>
+      <p>Optional on-device practice history and progress.</p>
+    </div>
+    <div class="card">
+      <h3>Ear training</h3>
+      <p>Exercises for recognizing intervals and chords by ear.</p>
+    </div>
+    <div class="card">
+      <h3>Custom reference tuning</h3>
+      <p>Choose an A4 reference frequency for practice.</p>
+    </div>
+    <div class="card">
+      <h3>Practice presets</h3>
+      <p>Save favorite settings for quick access.</p>
+    </div>
+    <div class="card">
+      <h3>Rhythm options</h3>
+      <p>Adjust time signatures and rhythmic patterns for progressions.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p><a href="index.html">Home</a> · <a href="support.html">Support</a> ·
+  <a href="privacy-policy.html">Privacy Policy</a></p>
+</footer>
+
+</body>
+</html>
