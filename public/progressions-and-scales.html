@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progressions and Scales | NoteDrone</title>
+<meta name="description" content="Explore NoteDrone's chord progressions, scale hints and music theory reference.">
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1d1d1f; --muted: #6e6e73; --card: #f5f7fb; --border: #e3e7ef;
+    --accent: #2f6fde; --accent-soft: #e8f0fd; --code: #eef1f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #000000; --fg: #f5f5f7; --muted: #a1a1a6; --card: #111317; --border: #23262d;
+      --accent: #66b0ff; --accent-soft: #0f2238; --code: #1a1d23;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         line-height: 1.6; max-width: 860px; margin: 0 auto; padding: 24px 18px 64px;
+         background: var(--bg); color: var(--fg); }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 24px 0; }
+  nav a { text-decoration: none; color: var(--accent); background: var(--accent-soft);
+          padding: 4px 12px; border-radius: 999px; font-size: 0.9rem; }
+  h1 { font-size: 2.4rem; line-height: 1.2; letter-spacing: -0.02em; }
+  h2 { font-size: 1.5rem; margin-top: 2.6rem; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  h3 { font-size: 1.12rem; margin: 1.4rem 0 0.4rem; }
+  a { color: var(--accent); }
+  code { background: var(--code); padding: 1px 6px; border-radius: 5px; font-size: 0.92em;
+         font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  blockquote { margin: 1rem 0; padding: 1px 18px; border-left: 4px solid var(--accent);
+               background: var(--card); }
+  .table-scroll { overflow-x: auto; margin: 12px 0; }
+  .table-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  table { width: 100%; min-width: max-content; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--card); }
+  footer { margin-top: 3rem; text-align: center; color: var(--muted); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<nav aria-label="Site navigation">
+  <a href="index.html">Home</a>
+  <a href="support.html">Support</a>
+  <a href="privacy-policy.html">Privacy Policy</a>
+</nav>
+<main>
+<!-- Generated from Progressions-and-Scales.md; do not edit this content directly. -->
+<h1 id="notedrone-chord-progressions-and-scale-hints">NoteDrone: Chord Progressions and Scale Hints</h1>
+<p>A single music theory reference for the Progression tab. It lists every chord progression NoteDrone ships with, the scale the <strong>Hint</strong> suggests for it, and the <strong>percentage of chord tones</strong> that scale covers. It also explains the theory behind every number: intervals, chords, Roman numerals, scales and the rules the app uses to pick a hint.</p>
+<blockquote>
+<p><strong>Generated from the code.</strong> Every chord name, count and percentage below is computed from <code>ChordProgression</code>, <code>ScaleHint</code> and <code>ChordReference</code>. A unit test (<code>ProgressionDocTests</code>) fails when this file and the code disagree, so when you change a preset, the hint table or a scale, update the affected rows here too.</p>
+</blockquote>
+<h2 id="contents">Contents</h2>
+<ol>
+<li><a href="#1-how-to-read-this-document">How to read this document</a></li>
+<li><a href="#2-theory-primer">Theory primer</a></li>
+<li><a href="#3-how-the-hint-is-chosen">How the Hint is chosen</a></li>
+<li><a href="#4-scale-reference">Scale reference</a></li>
+<li><a href="#5-starter-presets">Starter presets</a></li>
+<li><a href="#6-progressions-by-scale">Progressions by scale</a></li>
+<li><a href="#7-notes">Notes</a></li>
+</ol>
+<h2 id="1-how-to-read-this-document">1. How to read this document</h2>
+<ul>
+<li><strong>Key.</strong> Every example is written in the key of <strong>C</strong>. Moving to another key transposes the chords and the scale by the same amount, so the percentages <strong>do not change with the key</strong>.</li>
+<li><strong>Spelling.</strong> NoteDrone spells accidentals as sharps, so B♭ appears as A♯ and E♭ as D♯. They are the same pitches. A chord name such as <code>C♯5</code> means C with a raised 5th (C augmented), not a C♯ chord.</li>
+<li><strong>Tones in scale.</strong> Each chord is followed by <code>(covered/total)</code>: how many of its notes lie inside the hint scale.</li>
+<li><strong>Match.</strong> <code>Covered / total</code> adds those counts over the whole progression, and <strong>Match</strong> is <code>covered ÷ total × 100</code>. Chord tones are counted once for every chord, so a chord that repeats counts each time.</li>
+<li><strong>Outside the scale.</strong> The chord tones that are not in the scale, written <code>note in chord</code> (for example <code>G♯ in Fm7</code>). <code>—</code> means the scale contains every chord tone.</li>
+<li><strong>Free and Premium.</strong> On the Free tier only the first starter preset is available; every progression in this document is available on Premium.</li>
+</ul>
+<h2 id="2-theory-primer">2. Theory primer</h2>
+<h3 id="21-notes-and-intervals">2.1 Notes and intervals</h3>
+<p>Western music divides the octave into 12 equal steps called semitones. An <strong>interval</strong> is the distance in semitones from a root note, and a <strong>scale degree</strong> names it relative to a major scale. The table shows the 12 intervals above C.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Semitones</th>
+<th>Scale degree</th>
+<th>Interval</th>
+<th>Note above C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>Unison (root)</td>
+<td>C</td>
+</tr>
+<tr>
+<td>1</td>
+<td>♭2</td>
+<td>Minor 2nd</td>
+<td>C♯</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>Major 2nd</td>
+<td>D</td>
+</tr>
+<tr>
+<td>3</td>
+<td>♭3</td>
+<td>Minor 3rd</td>
+<td>D♯</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>Major 3rd</td>
+<td>E</td>
+</tr>
+<tr>
+<td>5</td>
+<td>4</td>
+<td>Perfect 4th</td>
+<td>F</td>
+</tr>
+<tr>
+<td>6</td>
+<td>♭5</td>
+<td>Tritone (♭5 / ♯4)</td>
+<td>F♯</td>
+</tr>
+<tr>
+<td>7</td>
+<td>5</td>
+<td>Perfect 5th</td>
+<td>G</td>
+</tr>
+<tr>
+<td>8</td>
+<td>♯5</td>
+<td>Minor 6th (♯5)</td>
+<td>G♯</td>
+</tr>
+<tr>
+<td>9</td>
+<td>6</td>
+<td>Major 6th</td>
+<td>A</td>
+</tr>
+<tr>
+<td>10</td>
+<td>♭7</td>
+<td>Minor 7th (♭7)</td>
+<td>A♯</td>
+</tr>
+<tr>
+<td>11</td>
+<td>7</td>
+<td>Major 7th</td>
+<td>B</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="22-chords">2.2 Chords</h3>
+<p>A <strong>chord</strong> stacks notes above a root. The Drone tab offers these nine chord qualities; progression chords are built from the same intervals.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Picker</th>
+<th>Quality</th>
+<th>Semitones</th>
+<th>Degrees</th>
+<th>Notes on C</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maj</td>
+<td>Major</td>
+<td>0 4 7</td>
+<td>1 3 5</td>
+<td>C E G</td>
+</tr>
+<tr>
+<td>Min</td>
+<td>Minor</td>
+<td>0 3 7</td>
+<td>1 ♭3 5</td>
+<td>C D♯ G</td>
+</tr>
+<tr>
+<td>Aug</td>
+<td>Augmented</td>
+<td>0 4 8</td>
+<td>1 3 ♯5</td>
+<td>C E G♯</td>
+</tr>
+<tr>
+<td>Dim</td>
+<td>Diminished</td>
+<td>0 3 6</td>
+<td>1 ♭3 ♭5</td>
+<td>C D♯ F♯</td>
+</tr>
+<tr>
+<td>Maj7</td>
+<td>Major 7th</td>
+<td>0 4 7 11</td>
+<td>1 3 5 7</td>
+<td>C E G B</td>
+</tr>
+<tr>
+<td>Min7</td>
+<td>Minor 7th</td>
+<td>0 3 7 10</td>
+<td>1 ♭3 5 ♭7</td>
+<td>C D♯ G A♯</td>
+</tr>
+<tr>
+<td>6th</td>
+<td>6th</td>
+<td>0 4 7 9</td>
+<td>1 3 5 6</td>
+<td>C E G A</td>
+</tr>
+<tr>
+<td>Dom7</td>
+<td>Dominant 7th</td>
+<td>0 4 7 10</td>
+<td>1 3 5 ♭7</td>
+<td>C E G A♯</td>
+</tr>
+<tr>
+<td>Lyd</td>
+<td>Lydian</td>
+<td>0 6 7</td>
+<td>1 ♯4 5</td>
+<td>C F♯ G</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="23-roman-numerals">2.3 Roman numerals</h3>
+<p>A progression is written as Roman numerals so it works in any key. The numeral counts scale degrees from the key note.</p>
+<ul>
+<li><strong>Case.</strong> Uppercase is a major chord (<code>V</code>), lowercase is minor (<code>ii</code>).</li>
+<li><strong>Accidentals.</strong> A leading <code>b</code> or <code>#</code> moves the chord root a semitone, so <code>bVII</code> in C is B♭ (shown as A♯).</li>
+<li><strong>Diminished.</strong> <code>dim</code> and <code>m7b5</code> need a lowercase numeral, for example <code>viidim</code>.</li>
+</ul>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Semitones above the key note</th>
+<th>Chord in C</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>I</code></td>
+<td>0</td>
+<td>C</td>
+<td>C E G</td>
+</tr>
+<tr>
+<td><code>ii</code></td>
+<td>2</td>
+<td>Dm</td>
+<td>D F A</td>
+</tr>
+<tr>
+<td><code>iii</code></td>
+<td>4</td>
+<td>Em</td>
+<td>E G B</td>
+</tr>
+<tr>
+<td><code>IV</code></td>
+<td>5</td>
+<td>F</td>
+<td>F A C</td>
+</tr>
+<tr>
+<td><code>V</code></td>
+<td>7</td>
+<td>G</td>
+<td>G B D</td>
+</tr>
+<tr>
+<td><code>vi</code></td>
+<td>9</td>
+<td>Am</td>
+<td>A C E</td>
+</tr>
+<tr>
+<td><code>viidim</code></td>
+<td>11</td>
+<td>Bdim</td>
+<td>B D F</td>
+</tr>
+<tr>
+<td><code>bII</code></td>
+<td>1</td>
+<td>C♯</td>
+<td>C♯ F G♯</td>
+</tr>
+<tr>
+<td><code>bIII</code></td>
+<td>3</td>
+<td>D♯</td>
+<td>D♯ G A♯</td>
+</tr>
+<tr>
+<td><code>bV</code></td>
+<td>6</td>
+<td>F♯</td>
+<td>F♯ A♯ C♯</td>
+</tr>
+<tr>
+<td><code>bVI</code></td>
+<td>8</td>
+<td>G♯</td>
+<td>G♯ C D♯</td>
+</tr>
+<tr>
+<td><code>bVII</code></td>
+<td>10</td>
+<td>A♯</td>
+<td>A♯ D F</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="24-chord-suffixes">2.4 Chord suffixes</h3>
+<p>Suffixes extend the chord. <code>7</code>, <code>M7</code>, <code>m7</code>, <code>#5</code>, <code>7#5</code>, <code>M7#5</code>, <code>7b9</code>, <code>7#5b9</code>, <code>dim</code>, <code>dim7</code> and <code>m7b5</code> are accepted in custom progressions.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Suffix</th>
+<th>Meaning</th>
+<th>Example</th>
+<th>Chord in C</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>7</code></td>
+<td>Dominant 7th: adds a ♭7 (also written Dom7)</td>
+<td><code>V7</code></td>
+<td>G7</td>
+<td>G B D F</td>
+</tr>
+<tr>
+<td><code>M7</code></td>
+<td>Major 7th: adds a 7 (also written maj7)</td>
+<td><code>IM7</code></td>
+<td>Cmaj7</td>
+<td>C E G B</td>
+</tr>
+<tr>
+<td><code>m7</code></td>
+<td>Minor 7th: a minor chord with a ♭7</td>
+<td><code>iim7</code></td>
+<td>Dm7</td>
+<td>D F A C</td>
+</tr>
+<tr>
+<td><code>#5</code></td>
+<td>Raised 5th (augmented)</td>
+<td><code>I#5</code></td>
+<td>C♯5</td>
+<td>C E G♯</td>
+</tr>
+<tr>
+<td><code>7#5</code></td>
+<td>Dominant 7th with a raised 5th</td>
+<td><code>V7#5</code></td>
+<td>G7♯5</td>
+<td>G B D♯ F</td>
+</tr>
+<tr>
+<td><code>M7#5</code></td>
+<td>Major 7th with a raised 5th</td>
+<td><code>IM7#5</code></td>
+<td>Cmaj7♯5</td>
+<td>C E G♯ B</td>
+</tr>
+<tr>
+<td><code>7b9</code></td>
+<td>Dominant 7th with a ♭9</td>
+<td><code>V7b9</code></td>
+<td>G7♭9</td>
+<td>G B D F G♯</td>
+</tr>
+<tr>
+<td><code>7#5b9</code></td>
+<td>Dominant 7th with a raised 5th and ♭9</td>
+<td><code>V7#5b9</code></td>
+<td>G7♯5♭9</td>
+<td>G B D♯ F G♯</td>
+</tr>
+<tr>
+<td><code>dim</code></td>
+<td>Diminished triad: ♭3 and ♭5</td>
+<td><code>viidim</code></td>
+<td>Bdim</td>
+<td>B D F</td>
+</tr>
+<tr>
+<td><code>dim7</code></td>
+<td>Fully diminished 7th: ♭3, ♭5 and ♭♭7</td>
+<td><code>viidim7</code></td>
+<td>Bdim7</td>
+<td>B D F G♯</td>
+</tr>
+<tr>
+<td><code>m7b5</code></td>
+<td>Half-diminished: minor 7th with a ♭5</td>
+<td><code>viim7b5</code></td>
+<td>Bm7♭5</td>
+<td>B D F A</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="25-scales-and-modes">2.5 Scales and modes</h3>
+<p>A <strong>scale</strong> is a set of notes inside an octave. The seven-note diatonic scales are the <strong>modes</strong> of the major scale: Ionian, Dorian, Phrygian, Lydian, Mixolydian, Aeolian and Locrian are the same notes started from different degrees. Other scales used here are built differently:</p>
+<ul>
+<li><strong>Harmonic and melodic minor</strong> alter the natural minor scale. Melodic minor's seventh mode is the <strong>altered</strong> scale.</li>
+<li><strong>Symmetric scales</strong> repeat the same pattern of steps inside the octave: whole tone, diminished (octatonic) and augmented.</li>
+<li><strong>Messiaen's modes of limited transposition</strong> (modes 1 to 7) are symmetric scales that can be transposed fewer than 12 times before they repeat their own notes. Mode 1 is the whole-tone scale and mode 2 is the half-whole diminished scale.</li>
+<li><strong>Blues scales</strong> add a "blue note" (♭5 or ♭3) to a pentatonic scale.</li>
+</ul>
+<h2 id="3-how-the-hint-is-chosen">3. How the Hint is chosen</h2>
+<p>The Hint beside <strong>Edit</strong> on the Progression tab names one scale rooted on the chosen key, for example <code>Hint: C Maj</code>.</p>
+<ol>
+<li><strong>Table lookup.</strong> If the progression's formula is listed in <code>CoreConstants.Scale.popularProgressions</code>, that table's scale is used.</li>
+<li><strong>Fallback.</strong> Otherwise the scale that contains the most chord tones is used, trying Maj, Min, Mix, Dor, Lyd, Phr, Loc, Harm Min, Mel Min, Alt in that order. A later scale replaces an earlier one only if it scores strictly higher, so ties go to the earlier scale. Symmetric, Messiaen and blues scales are never fallbacks, because their many notes would fit almost anything.</li>
+<li><strong>Minimum fit.</strong> The chosen scale must cover at least 80% of the chord tones (75% for Mes 5, where no chord reaches 80%). Otherwise the label reads <code>Hint: Not found</code>.</li>
+</ol>
+<p>The test is <code>covered × 100 ≥ total × minimum fit</code>, using whole numbers, so there is no rounding at the threshold.</p>
+<h3 id="31-worked-example">3.1 Worked example</h3>
+<p><code>i,IV,v,i</code> is not in the table, so the fallback runs. In C the chords and their notes are:</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Chord</th>
+<th>Symbol</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cm</td>
+<td><code>i</code></td>
+<td>C D♯ G</td>
+</tr>
+<tr>
+<td>F</td>
+<td><code>IV</code></td>
+<td>F A C</td>
+</tr>
+<tr>
+<td>Gm</td>
+<td><code>v</code></td>
+<td>G A♯ D</td>
+</tr>
+<tr>
+<td>Cm</td>
+<td><code>i</code></td>
+<td>C D♯ G</td>
+</tr>
+</tbody>
+</table>
+</div><p>There are 12 chord tones (3 per chord, the first chord counted twice because it repeats). Each fallback scale on C scores:</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Scale</th>
+<th>Notes on C</th>
+<th>Covered / total</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Major (Maj)</td>
+<td>C D E F G A B</td>
+<td>9/12</td>
+<td>75%</td>
+</tr>
+<tr>
+<td>Natural minor (Min)</td>
+<td>C D D♯ F G G♯ A♯</td>
+<td>11/12</td>
+<td>91.7%</td>
+</tr>
+<tr>
+<td>Mixolydian (Mix)</td>
+<td>C D E F G A A♯</td>
+<td>10/12</td>
+<td>83.3%</td>
+</tr>
+<tr>
+<td>Dorian (Dor)</td>
+<td>C D D♯ F G A A♯</td>
+<td>12/12</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Lydian (Lyd)</td>
+<td>C D E F♯ G A B</td>
+<td>8/12</td>
+<td>66.7%</td>
+</tr>
+<tr>
+<td>Phrygian (Phr)</td>
+<td>C C♯ D♯ F G G♯ A♯</td>
+<td>10/12</td>
+<td>83.3%</td>
+</tr>
+<tr>
+<td>Locrian (Loc)</td>
+<td>C C♯ D♯ F F♯ G♯ A♯</td>
+<td>7/12</td>
+<td>58.3%</td>
+</tr>
+<tr>
+<td>Harmonic minor (Harm Min)</td>
+<td>C D D♯ F G G♯ B</td>
+<td>10/12</td>
+<td>83.3%</td>
+</tr>
+<tr>
+<td>Melodic minor (Mel Min)</td>
+<td>C D D♯ F G A B</td>
+<td>11/12</td>
+<td>91.7%</td>
+</tr>
+<tr>
+<td>Altered (Alt)</td>
+<td>C C♯ D♯ E F♯ G♯ A♯</td>
+<td>6/12</td>
+<td>50%</td>
+</tr>
+</tbody>
+</table>
+</div><p><strong>Dorian</strong> has the highest score, covering every chord tone, which is above the 80% minimum, so the hint is <code>Hint: C Dor</code>. The Dorian scale wins because its natural 6th (A) supplies the major IV chord (F A C) that natural minor lacks.</p>
+<h3 id="32-when-the-hint-is-not-found">3.2 When the hint is not found</h3>
+<p>The first three custom progressions below have no table entry and no fallback scale reaching the minimum, so the app shows <code>Hint: Not found</code>. The last sits just above the threshold and keeps its hint.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C</th>
+<th>Best fallback scale</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>I,bII,bIII,bIV</code></td>
+<td>C C♯ D♯ E</td>
+<td>Phr</td>
+<td>9/12</td>
+<td>75%</td>
+<td>Hint: Not found</td>
+</tr>
+<tr>
+<td><code>I,bII,II,bIII</code></td>
+<td>C C♯ D D♯</td>
+<td>Min</td>
+<td>8/12</td>
+<td>66.7%</td>
+<td>Hint: Not found</td>
+</tr>
+<tr>
+<td><code>I7,bII7,II7</code></td>
+<td>C7 C♯7 D7</td>
+<td>Maj</td>
+<td>8/12</td>
+<td>66.7%</td>
+<td>Hint: Not found</td>
+</tr>
+<tr>
+<td><code>I,II,III,IV</code></td>
+<td>C D E F</td>
+<td>Maj</td>
+<td>10/12</td>
+<td>83.3%</td>
+<td>Hint: C Maj</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="4-scale-reference">4. Scale reference</h2>
+<p>All 20 scales a Hint can name, in the order the app lists them. <strong>Steps</strong> are the semitone gaps between neighbouring notes (they add up to 12). <strong>Transpositions</strong> is how many different pitch sets the scale gives across the 12 keys; fewer than 12 means the scale is symmetric.</p>
+<h3 id="41-identity">4.1 Identity</h3>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Name</th>
+<th>Family</th>
+<th>Steps</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maj</td>
+<td>Major</td>
+<td>Mode 1 of the major scale (Ionian)</td>
+<td>2-2-1-2-2-2-1</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Min</td>
+<td>Natural minor</td>
+<td>Mode 6 of the major scale (Aeolian, natural minor)</td>
+<td>2-1-2-2-1-2-2</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Mix</td>
+<td>Mixolydian</td>
+<td>Mode 5 of the major scale</td>
+<td>2-2-1-2-2-1-2</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Dor</td>
+<td>Dorian</td>
+<td>Mode 2 of the major scale</td>
+<td>2-1-2-2-2-1-2</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Lyd</td>
+<td>Lydian</td>
+<td>Mode 4 of the major scale</td>
+<td>2-2-2-1-2-2-1</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Phr</td>
+<td>Phrygian</td>
+<td>Mode 3 of the major scale</td>
+<td>1-2-2-2-1-2-2</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Loc</td>
+<td>Locrian</td>
+<td>Mode 7 of the major scale</td>
+<td>1-2-2-1-2-2-2</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Harm Min</td>
+<td>Harmonic minor</td>
+<td>Natural minor with a raised 7th</td>
+<td>2-1-2-2-1-3-1</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Mel Min</td>
+<td>Melodic minor</td>
+<td>Jazz (ascending) melodic minor: minor with raised 6th and 7th</td>
+<td>2-1-2-2-2-2-1</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Alt</td>
+<td>Altered</td>
+<td>Mode 7 of melodic minor (super-Locrian)</td>
+<td>1-2-1-2-2-2-2</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Dim</td>
+<td>Diminished (half-whole, Messiaen mode 2)</td>
+<td>Half-whole octatonic; Messiaen mode 2</td>
+<td>1-2-1-2-1-2-1-2</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Aug</td>
+<td>Augmented</td>
+<td>Hexatonic built from two interlocking augmented triads</td>
+<td>3-1-3-1-3-1</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Whole</td>
+<td>Whole tone (Messiaen mode 1)</td>
+<td>Whole-tone hexatonic; Messiaen mode 1</td>
+<td>2-2-2-2-2-2</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Mes 3</td>
+<td>Messiaen mode 3</td>
+<td>Messiaen mode 3 (limited transposition)</td>
+<td>2-1-1-2-1-1-2-1-1</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Mes 4</td>
+<td>Messiaen mode 4</td>
+<td>Messiaen mode 4 (limited transposition)</td>
+<td>1-1-3-1-1-1-3-1</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Mes 5</td>
+<td>Messiaen mode 5</td>
+<td>Messiaen mode 5 (limited transposition)</td>
+<td>1-4-1-1-4-1</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Mes 6</td>
+<td>Messiaen mode 6</td>
+<td>Messiaen mode 6 (limited transposition)</td>
+<td>2-2-1-1-2-2-1-1</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Mes 7</td>
+<td>Messiaen mode 7</td>
+<td>Messiaen mode 7 (limited transposition)</td>
+<td>1-1-1-2-1-1-1-1-2-1</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Min Blues</td>
+<td>Minor blues</td>
+<td>Blues hexatonic: minor pentatonic plus the ♭5 blue note</td>
+<td>3-2-1-1-3-2</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Maj Blues</td>
+<td>Major blues</td>
+<td>Blues hexatonic: major pentatonic plus the ♭3 blue note</td>
+<td>2-1-1-3-2-3</td>
+<td>6</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="42-pitch-material">4.2 Pitch material</h3>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Degrees</th>
+<th>Notes on C</th>
+<th>Transpositions</th>
+<th>Minimum fit</th>
+<th>Table progressions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maj</td>
+<td>1 2 3 4 5 6 7</td>
+<td>C D E F G A B</td>
+<td>12</td>
+<td>80%</td>
+<td>10</td>
+</tr>
+<tr>
+<td>Min</td>
+<td>1 2 ♭3 4 5 ♭6 ♭7</td>
+<td>C D D♯ F G G♯ A♯</td>
+<td>12</td>
+<td>80%</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Mix</td>
+<td>1 2 3 4 5 6 ♭7</td>
+<td>C D E F G A A♯</td>
+<td>12</td>
+<td>80%</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Dor</td>
+<td>1 2 ♭3 4 5 6 ♭7</td>
+<td>C D D♯ F G A A♯</td>
+<td>12</td>
+<td>80%</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Lyd</td>
+<td>1 2 3 ♯4 5 6 7</td>
+<td>C D E F♯ G A B</td>
+<td>12</td>
+<td>80%</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Phr</td>
+<td>1 ♭2 ♭3 4 5 ♭6 ♭7</td>
+<td>C C♯ D♯ F G G♯ A♯</td>
+<td>12</td>
+<td>80%</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Loc</td>
+<td>1 ♭2 ♭3 4 ♭5 ♭6 ♭7</td>
+<td>C C♯ D♯ F F♯ G♯ A♯</td>
+<td>12</td>
+<td>80%</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Harm Min</td>
+<td>1 2 ♭3 4 5 ♭6 7</td>
+<td>C D D♯ F G G♯ B</td>
+<td>12</td>
+<td>80%</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Mel Min</td>
+<td>1 2 ♭3 4 5 6 7</td>
+<td>C D D♯ F G A B</td>
+<td>12</td>
+<td>80%</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Alt</td>
+<td>1 ♭2 ♭3 ♭4 ♭5 ♭6 ♭7</td>
+<td>C C♯ D♯ E F♯ G♯ A♯</td>
+<td>12</td>
+<td>80%</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Dim</td>
+<td>1 ♭2 ♭3 3 ♯4 5 6 ♭7</td>
+<td>C C♯ D♯ E F♯ G A A♯</td>
+<td>3</td>
+<td>80%</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Aug</td>
+<td>1 ♯2 3 5 ♯5 7</td>
+<td>C D♯ E G G♯ B</td>
+<td>4</td>
+<td>80%</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Whole</td>
+<td>1 2 3 ♯4 ♯5 ♭7</td>
+<td>C D E F♯ G♯ A♯</td>
+<td>2</td>
+<td>80%</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Mes 3</td>
+<td>1 2 ♭3 3 ♯4 5 ♭6 ♭7 7</td>
+<td>C D D♯ E F♯ G G♯ A♯ B</td>
+<td>4</td>
+<td>80%</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Mes 4</td>
+<td>1 ♭2 2 4 ♯4 5 ♭6 7</td>
+<td>C C♯ D F F♯ G G♯ B</td>
+<td>6</td>
+<td>80%</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Mes 5</td>
+<td>1 ♭2 4 ♯4 5 7</td>
+<td>C C♯ F F♯ G B</td>
+<td>6</td>
+<td>75%</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Mes 6</td>
+<td>1 2 3 4 ♯4 ♭6 ♭7 7</td>
+<td>C D E F F♯ G♯ A♯ B</td>
+<td>6</td>
+<td>80%</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Mes 7</td>
+<td>1 ♭2 2 ♭3 4 ♯4 5 ♭6 6 7</td>
+<td>C C♯ D D♯ F F♯ G G♯ A B</td>
+<td>6</td>
+<td>80%</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Min Blues</td>
+<td>1 ♭3 4 ♭5 5 ♭7</td>
+<td>C D♯ F F♯ G A♯</td>
+<td>12</td>
+<td>80%</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Maj Blues</td>
+<td>1 2 ♭3 3 5 6</td>
+<td>C D D♯ E G A</td>
+<td>12</td>
+<td>80%</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="43-character-and-use">4.3 Character and use</h3>
+<ul>
+<li><strong>Major (Maj).</strong> The reference scale: a stable, bright sound whose seven notes are the chords I ii iii IV V vi vii° stacked in thirds. It fits any progression built from diatonic chords, such as I-IV-V and ii-V-I.</li>
+<li><strong>Natural minor (Min).</strong> The natural minor (Aeolian) scale. Its chords are i ii° ♭III iv v ♭VI ♭VII, so it suits minor-key progressions that borrow ♭VI and ♭VII.</li>
+<li><strong>Mixolydian (Mix).</strong> A major scale with a ♭7. The ♭7 gives a relaxed dominant colour, so it is the scale of I-♭VII-IV and of a static I7 vamp.</li>
+<li><strong>Dorian (Dor).</strong> A minor scale with a natural 6th. The raised 6th lifts the sound compared with Aeolian, which is why i-IV and i7-IV7 vamps are Dorian.</li>
+<li><strong>Lydian (Lyd).</strong> A major scale with a ♯4. The ♯4 removes the tension of the perfect 4th, giving a floating sound over I-II (the II chord is major because of the ♯4).</li>
+<li><strong>Phrygian (Phr).</strong> A minor scale with a ♭2. The half step above the root gives the dark, Spanish sound of i-♭II.</li>
+<li><strong>Locrian (Loc).</strong> The only diatonic mode with a diminished 5th above its root, so its tonic chord is diminished. Rarely a home key, but it fits short ♭II-♭vii cells.</li>
+<li><strong>Harmonic minor (Harm Min).</strong> Natural minor with a raised 7th, giving a leading tone and a major V (V7) in a minor key. The ♭6 to 7 step is an augmented 2nd.</li>
+<li><strong>Melodic minor (Mel Min).</strong> Minor with a raised 6th and 7th. In jazz it is the home of the minor-major tonic iM7 and the dominant IV7 (Lydian dominant) that appears above it.</li>
+<li><strong>Altered (Alt).</strong> Also called super-Locrian or the diminished whole-tone scale. It holds every altered tension of a dominant chord: ♭9, ♯9, ♭5, ♯5 (and ♭13). The ♭4 is the major 3rd spelled enharmonically.</li>
+<li><strong>Diminished (half-whole, Messiaen mode 2) (Dim).</strong> The half-whole diminished scale alternates half and whole steps starting with a half step. It outlines a dominant 7♭9 chord and repeats every minor third.</li>
+<li><strong>Augmented (Aug).</strong> Alternates a minor 3rd and a half step. It contains two augmented triads a half step apart, so it fits augmented-chord progressions such as I♯5 and IM7♯5.</li>
+<li><strong>Whole tone (Messiaen mode 1) (Whole).</strong> Six notes a whole step apart. With no half steps and no perfect 5th it has a dreamy, unresolved sound that matches 7♯5 chords.</li>
+<li><strong>Messiaen mode 3 (Mes 3).</strong> Repeats the step pattern whole, half, half three times, giving nine notes. It fits pairs such as i and III, where the III chord is major.</li>
+<li><strong>Messiaen mode 4 (Mes 4).</strong> Eight notes made from the pattern half, half, minor 3rd, half played twice. It matches pairs of chords a tritone apart such as ♭II and V.</li>
+<li><strong>Messiaen mode 5 (Mes 5).</strong> A six-note mode built from two copies of half, major 3rd, half. Its sparse content means no chord reaches the usual 80% fit, so it uses a 75% minimum.</li>
+<li><strong>Messiaen mode 6 (Mes 6).</strong> Two whole steps followed by two half steps, repeated. It holds chords a tritone apart such as III and ♭VII.</li>
+<li><strong>Messiaen mode 7 (Mes 7).</strong> Ten notes: every pitch except the major 3rd and the ♭7. It is very dense, so only a few closely related chord pairs fit.</li>
+<li><strong>Minor blues (Min Blues).</strong> The minor pentatonic with the ♭5 blue note added. It plays over i7-iv7-v7 and minor-blues changes.</li>
+<li><strong>Major blues (Maj Blues).</strong> The major pentatonic with the ♭3 blue note added. It plays over I-vi style changes and major-blues phrases.</li>
+</ul>
+<h2 id="5-starter-presets">5. Starter presets</h2>
+<p>The 14 progressions NoteDrone starts with. The list holds at most 15, so there is room for your own. <strong>Source</strong> says whether the scale came from the table or the fallback search.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Hint</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>I,IV,V,I</code></td>
+<td>C (3/3) · F (3/3) · G (3/3) · C (3/3)</td>
+<td>C Maj</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+<td>Fallback</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>i,IV,v,i</code></td>
+<td>Cm (3/3) · F (3/3) · Gm (3/3) · Cm (3/3)</td>
+<td>C Dor</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+<td>Fallback</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>i,bII,bvii,i</code></td>
+<td>Cm (3/3) · C♯ (3/3) · A♯m (3/3) · Cm (3/3)</td>
+<td>C Phr</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+<td>Fallback</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>I,II,vii,I</code></td>
+<td>C (3/3) · D (3/3) · Bm (3/3) · C (3/3)</td>
+<td>C Lyd</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+<td>Fallback</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>I,bVII,IV,I</code></td>
+<td>C (3/3) · A♯ (3/3) · F (3/3) · C (3/3)</td>
+<td>C Mix</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+<td>Table</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>i,bVI,bIII,bVII</code></td>
+<td>Cm (3/3) · G♯ (3/3) · D♯ (3/3) · A♯ (3/3)</td>
+<td>C Min</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+<td>Table</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>idim,bII,bvii,idim</code></td>
+<td>Cdim (3/3) · C♯ (3/3) · A♯m (3/3) · Cdim (3/3)</td>
+<td>C Loc</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+<td>Fallback</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>i,iv,V7,i</code></td>
+<td>Cm (3/3) · Fm (3/3) · G7 (4/4) · Cm (3/3)</td>
+<td>C Harm Min</td>
+<td>13/13</td>
+<td>100%</td>
+<td>—</td>
+<td>Table</td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>iM7,ii,IV7,V7</code></td>
+<td>Cm(maj7) (4/4) · Dm (3/3) · F7 (4/4) · G7 (4/4)</td>
+<td>C Mel Min</td>
+<td>15/15</td>
+<td>100%</td>
+<td>—</td>
+<td>Table</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>I7#5b9,bVI,bV,I7#5b9</code></td>
+<td>C7♯5♭9 (5/5) · G♯ (3/3) · F♯ (3/3) · C7♯5♭9 (5/5)</td>
+<td>C Alt</td>
+<td>16/16</td>
+<td>100%</td>
+<td>—</td>
+<td>Table</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>I#5,bVI,iii#5,IM7#5</code></td>
+<td>C♯5 (3/3) · G♯ (3/3) · Em♯5 (3/3) · Cmaj7♯5 (4/4)</td>
+<td>C Aug</td>
+<td>13/13</td>
+<td>100%</td>
+<td>—</td>
+<td>Table</td>
+</tr>
+<tr>
+<td>12</td>
+<td><code>I7#5,II7#5,III7#5,bV7#5</code></td>
+<td>C7♯5 (4/4) · D7♯5 (4/4) · E7♯5 (4/4) · F♯7♯5 (4/4)</td>
+<td>C Whole</td>
+<td>16/16</td>
+<td>100%</td>
+<td>—</td>
+<td>Table</td>
+</tr>
+<tr>
+<td>13</td>
+<td><code>i,III,v,bVI</code></td>
+<td>Cm (3/3) · E (3/3) · Gm (3/3) · G♯ (3/3)</td>
+<td>C Mes 3</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+<td>Table</td>
+</tr>
+<tr>
+<td>14</td>
+<td><code>i7,iv7,v7</code></td>
+<td>Cm7 (4/4) · Fm7 (3/4) · Gm7 (3/4)</td>
+<td>C Min Blues</td>
+<td>10/12</td>
+<td>83.3%</td>
+<td>G♯ in Fm7; D in Gm7</td>
+<td>Table</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="6-progressions-by-scale">6. Progressions by scale</h2>
+<p>Every progression in <code>CoreConstants.Scale.popularProgressions</code>, grouped by the scale its hint names. The total is 70 progressions across 20 scales.</p>
+<h3 id="major-maj">Major (Maj)</h3>
+<p><em>Notes on C: C D E F G A B. Degrees: 1 2 3 4 5 6 7. Minimum fit: 80%.</em></p>
+<p>The reference scale: a stable, bright sound whose seven notes are the chords I ii iii IV V vi vii° stacked in thirds. It fits any progression built from diatonic chords, such as I-IV-V and ii-V-I.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>I,IV,V</code></td>
+<td>C (3/3) · F (3/3) · G (3/3)</td>
+<td>9/9</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>I,V,vi,IV</code></td>
+<td>C (3/3) · G (3/3) · Am (3/3) · F (3/3)</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>I,vi,IV,V</code></td>
+<td>C (3/3) · Am (3/3) · F (3/3) · G (3/3)</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>I,vi,ii,V</code></td>
+<td>C (3/3) · Am (3/3) · Dm (3/3) · G (3/3)</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>I,iii,IV,V</code></td>
+<td>C (3/3) · Em (3/3) · F (3/3) · G (3/3)</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>I,IV,I,V</code></td>
+<td>C (3/3) · F (3/3) · C (3/3) · G (3/3)</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ii,V,I</code></td>
+<td>Dm (3/3) · G (3/3) · C (3/3)</td>
+<td>9/9</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>iim7,V7,IM7</code></td>
+<td>Dm7 (4/4) · G7 (4/4) · Cmaj7 (4/4)</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ii,V7,IM7</code></td>
+<td>Dm (3/3) · G7 (4/4) · Cmaj7 (4/4)</td>
+<td>11/11</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>IV,iii,vi,V7,I</code></td>
+<td>F (3/3) · Em (3/3) · Am (3/3) · G7 (4/4) · C (3/3)</td>
+<td>16/16</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="mixolydian-mix">Mixolydian (Mix)</h3>
+<p><em>Notes on C: C D E F G A A♯. Degrees: 1 2 3 4 5 6 ♭7. Minimum fit: 80%.</em></p>
+<p>A major scale with a ♭7. The ♭7 gives a relaxed dominant colour, so it is the scale of I-♭VII-IV and of a static I7 vamp.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>I,bVII,IV</code></td>
+<td>C (3/3) · A♯ (3/3) · F (3/3)</td>
+<td>9/9</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>I,bVII</code></td>
+<td>C (3/3) · A♯ (3/3)</td>
+<td>6/6</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>bVII,IV,I</code></td>
+<td>A♯ (3/3) · F (3/3) · C (3/3)</td>
+<td>9/9</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>I,bVII,IV,I</code></td>
+<td>C (3/3) · A♯ (3/3) · F (3/3) · C (3/3)</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>I7,bVII</code></td>
+<td>C7 (4/4) · A♯ (3/3)</td>
+<td>7/7</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="dorian-dor">Dorian (Dor)</h3>
+<p><em>Notes on C: C D D♯ F G A A♯. Degrees: 1 2 ♭3 4 5 6 ♭7. Minimum fit: 80%.</em></p>
+<p>A minor scale with a natural 6th. The raised 6th lifts the sound compared with Aeolian, which is why i-IV and i7-IV7 vamps are Dorian.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i,IV</code></td>
+<td>Cm (3/3) · F (3/3)</td>
+<td>6/6</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>i7,IV7</code></td>
+<td>Cm7 (4/4) · F7 (4/4)</td>
+<td>8/8</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>i,bVII,IV</code></td>
+<td>Cm (3/3) · A♯ (3/3) · F (3/3)</td>
+<td>9/9</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="lydian-lyd">Lydian (Lyd)</h3>
+<p><em>Notes on C: C D E F♯ G A B. Degrees: 1 2 3 ♯4 5 6 7. Minimum fit: 80%.</em></p>
+<p>A major scale with a ♯4. The ♯4 removes the tension of the perfect 4th, giving a floating sound over I-II (the II chord is major because of the ♯4).</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>I,II</code></td>
+<td>C (3/3) · D (3/3)</td>
+<td>6/6</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>IM7,II</code></td>
+<td>Cmaj7 (4/4) · D (3/3)</td>
+<td>7/7</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>I,II,V</code></td>
+<td>C (3/3) · D (3/3) · G (3/3)</td>
+<td>9/9</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>V,iii,I,II</code></td>
+<td>G (3/3) · Em (3/3) · C (3/3) · D (3/3)</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="phrygian-phr">Phrygian (Phr)</h3>
+<p><em>Notes on C: C C♯ D♯ F G G♯ A♯. Degrees: 1 ♭2 ♭3 4 5 ♭6 ♭7. Minimum fit: 80%.</em></p>
+<p>A minor scale with a ♭2. The half step above the root gives the dark, Spanish sound of i-♭II.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i,bII</code></td>
+<td>Cm (3/3) · C♯ (3/3)</td>
+<td>6/6</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>i,bII,i</code></td>
+<td>Cm (3/3) · C♯ (3/3) · Cm (3/3)</td>
+<td>9/9</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>i,bII,bvii</code></td>
+<td>Cm (3/3) · C♯ (3/3) · A♯m (3/3)</td>
+<td>9/9</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="natural-minor-min">Natural minor (Min)</h3>
+<p><em>Notes on C: C D D♯ F G G♯ A♯. Degrees: 1 2 ♭3 4 5 ♭6 ♭7. Minimum fit: 80%.</em></p>
+<p>The natural minor (Aeolian) scale. Its chords are i ii° ♭III iv v ♭VI ♭VII, so it suits minor-key progressions that borrow ♭VI and ♭VII.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i,bVI,bIII,bVII</code></td>
+<td>Cm (3/3) · G♯ (3/3) · D♯ (3/3) · A♯ (3/3)</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>i,bVII,bVI,bVII</code></td>
+<td>Cm (3/3) · A♯ (3/3) · G♯ (3/3) · A♯ (3/3)</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>i,iv,bVII,bIII</code></td>
+<td>Cm (3/3) · Fm (3/3) · A♯ (3/3) · D♯ (3/3)</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>i,iv,v</code></td>
+<td>Cm (3/3) · Fm (3/3) · Gm (3/3)</td>
+<td>9/9</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>i,bVI,bVII</code></td>
+<td>Cm (3/3) · G♯ (3/3) · A♯ (3/3)</td>
+<td>9/9</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="locrian-loc">Locrian (Loc)</h3>
+<p><em>Notes on C: C C♯ D♯ F F♯ G♯ A♯. Degrees: 1 ♭2 ♭3 4 ♭5 ♭6 ♭7. Minimum fit: 80%.</em></p>
+<p>The only diatonic mode with a diminished 5th above its root, so its tonic chord is diminished. Rarely a home key, but it fits short ♭II-♭vii cells.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bII,bvii</code></td>
+<td>C♯ (3/3) · A♯m (3/3)</td>
+<td>6/6</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>bvii,bII</code></td>
+<td>A♯m (3/3) · C♯ (3/3)</td>
+<td>6/6</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="harmonic-minor-harm-min">Harmonic minor (Harm Min)</h3>
+<p><em>Notes on C: C D D♯ F G G♯ B. Degrees: 1 2 ♭3 4 5 ♭6 7. Minimum fit: 80%.</em></p>
+<p>Natural minor with a raised 7th, giving a leading tone and a major V (V7) in a minor key. The ♭6 to 7 step is an augmented 2nd.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i,iv,V7</code></td>
+<td>Cm (3/3) · Fm (3/3) · G7 (4/4)</td>
+<td>10/10</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>i,V7</code></td>
+<td>Cm (3/3) · G7 (4/4)</td>
+<td>7/7</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>iv,V7,i</code></td>
+<td>Fm (3/3) · G7 (4/4) · Cm (3/3)</td>
+<td>10/10</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>i,iv,V7,i</code></td>
+<td>Cm (3/3) · Fm (3/3) · G7 (4/4) · Cm (3/3)</td>
+<td>13/13</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="melodic-minor-mel-min">Melodic minor (Mel Min)</h3>
+<p><em>Notes on C: C D D♯ F G A B. Degrees: 1 2 ♭3 4 5 6 7. Minimum fit: 80%.</em></p>
+<p>Minor with a raised 6th and 7th. In jazz it is the home of the minor-major tonic iM7 and the dominant IV7 (Lydian dominant) that appears above it.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>iM7,IV7</code></td>
+<td>Cm(maj7) (4/4) · F7 (4/4)</td>
+<td>8/8</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>iM7,V7</code></td>
+<td>Cm(maj7) (4/4) · G7 (4/4)</td>
+<td>8/8</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>iM7,ii,IV7,V7</code></td>
+<td>Cm(maj7) (4/4) · Dm (3/3) · F7 (4/4) · G7 (4/4)</td>
+<td>15/15</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="altered-alt">Altered (Alt)</h3>
+<p><em>Notes on C: C C♯ D♯ E F♯ G♯ A♯. Degrees: 1 ♭2 ♭3 ♭4 ♭5 ♭6 ♭7. Minimum fit: 80%.</em></p>
+<p>Also called super-Locrian or the diminished whole-tone scale. It holds every altered tension of a dominant chord: ♭9, ♯9, ♭5, ♯5 (and ♭13). The ♭4 is the major 3rd spelled enharmonically.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>I7#5b9</code></td>
+<td>C7♯5♭9 (5/5)</td>
+<td>5/5</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>I7#5b9,bVI,bV,I7#5b9</code></td>
+<td>C7♯5♭9 (5/5) · G♯ (3/3) · F♯ (3/3) · C7♯5♭9 (5/5)</td>
+<td>16/16</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="diminished-half-whole-messiaen-mode-2-dim">Diminished (half-whole, Messiaen mode 2) (Dim)</h3>
+<p><em>Notes on C: C C♯ D♯ E F♯ G A A♯. Degrees: 1 ♭2 ♭3 3 ♯4 5 6 ♭7. Minimum fit: 80%.</em></p>
+<p>The half-whole diminished scale alternates half and whole steps starting with a half step. It outlines a dominant 7♭9 chord and repeats every minor third.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>I7b9</code></td>
+<td>C7♭9 (5/5)</td>
+<td>5/5</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>I7b9,I7</code></td>
+<td>C7♭9 (5/5) · C7 (4/4)</td>
+<td>9/9</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="augmented-aug">Augmented (Aug)</h3>
+<p><em>Notes on C: C D♯ E G G♯ B. Degrees: 1 ♯2 3 5 ♯5 7. Minimum fit: 80%.</em></p>
+<p>Alternates a minor 3rd and a half step. It contains two augmented triads a half step apart, so it fits augmented-chord progressions such as I♯5 and IM7♯5.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>I#5</code></td>
+<td>C♯5 (3/3)</td>
+<td>3/3</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>IM7#5</code></td>
+<td>Cmaj7♯5 (4/4)</td>
+<td>4/4</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>I#5,bVI</code></td>
+<td>C♯5 (3/3) · G♯ (3/3)</td>
+<td>6/6</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>I#5,bVI,iii#5,IM7#5</code></td>
+<td>C♯5 (3/3) · G♯ (3/3) · Em♯5 (3/3) · Cmaj7♯5 (4/4)</td>
+<td>13/13</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="whole-tone-messiaen-mode-1-whole">Whole tone (Messiaen mode 1) (Whole)</h3>
+<p><em>Notes on C: C D E F♯ G♯ A♯. Degrees: 1 2 3 ♯4 ♯5 ♭7. Minimum fit: 80%.</em></p>
+<p>Six notes a whole step apart. With no half steps and no perfect 5th it has a dreamy, unresolved sound that matches 7♯5 chords.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>I7#5</code></td>
+<td>C7♯5 (4/4)</td>
+<td>4/4</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>I7#5,bVII7#5</code></td>
+<td>C7♯5 (4/4) · A♯7♯5 (4/4)</td>
+<td>8/8</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>I7#5,II7#5,III7#5,bV7#5</code></td>
+<td>C7♯5 (4/4) · D7♯5 (4/4) · E7♯5 (4/4) · F♯7♯5 (4/4)</td>
+<td>16/16</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="messiaen-mode-3-mes-3">Messiaen mode 3 (Mes 3)</h3>
+<p><em>Notes on C: C D D♯ E F♯ G G♯ A♯ B. Degrees: 1 2 ♭3 3 ♯4 5 ♭6 ♭7 7. Minimum fit: 80%.</em></p>
+<p>Repeats the step pattern whole, half, half three times, giving nine notes. It fits pairs such as i and III, where the III chord is major.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i,III</code></td>
+<td>Cm (3/3) · E (3/3)</td>
+<td>6/6</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>i,III,v,bVI</code></td>
+<td>Cm (3/3) · E (3/3) · Gm (3/3) · G♯ (3/3)</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="messiaen-mode-4-mes-4">Messiaen mode 4 (Mes 4)</h3>
+<p><em>Notes on C: C C♯ D F F♯ G G♯ B. Degrees: 1 ♭2 2 4 ♯4 5 ♭6 7. Minimum fit: 80%.</em></p>
+<p>Eight notes made from the pattern half, half, minor 3rd, half played twice. It matches pairs of chords a tritone apart such as ♭II and V.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bII,V</code></td>
+<td>C♯ (3/3) · G (3/3)</td>
+<td>6/6</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>iv,vii</code></td>
+<td>Fm (3/3) · Bm (3/3)</td>
+<td>6/6</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>bII,V,iv,vii</code></td>
+<td>C♯ (3/3) · G (3/3) · Fm (3/3) · Bm (3/3)</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="messiaen-mode-5-mes-5">Messiaen mode 5 (Mes 5)</h3>
+<p><em>Notes on C: C C♯ F F♯ G B. Degrees: 1 ♭2 4 ♯4 5 7. Minimum fit: 75%.</em></p>
+<p>A six-note mode built from two copies of half, major 3rd, half. Its sparse content means no chord reaches the usual 80% fit, so it uses a 75% minimum.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IM7,bVM7</code></td>
+<td>Cmaj7 (3/4) · F♯maj7 (3/4)</td>
+<td>6/8</td>
+<td>75%</td>
+<td>E in Cmaj7; A♯ in F♯maj7</td>
+</tr>
+<tr>
+<td><code>bII7,V7</code></td>
+<td>C♯7 (3/4) · G7 (3/4)</td>
+<td>6/8</td>
+<td>75%</td>
+<td>G♯ in C♯7; D in G7</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="messiaen-mode-6-mes-6">Messiaen mode 6 (Mes 6)</h3>
+<p><em>Notes on C: C D E F F♯ G♯ A♯ B. Degrees: 1 2 3 4 ♯4 ♭6 ♭7 7. Minimum fit: 80%.</em></p>
+<p>Two whole steps followed by two half steps, repeated. It holds chords a tritone apart such as III and ♭VII.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>III,bVII</code></td>
+<td>E (3/3) · A♯ (3/3)</td>
+<td>6/6</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>III7,bVII7</code></td>
+<td>E7 (4/4) · A♯7 (4/4)</td>
+<td>8/8</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>III,bVII,iv,vii</code></td>
+<td>E (3/3) · A♯ (3/3) · Fm (3/3) · Bm (3/3)</td>
+<td>12/12</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="messiaen-mode-7-mes-7">Messiaen mode 7 (Mes 7)</h3>
+<p><em>Notes on C: C C♯ D D♯ F F♯ G G♯ A B. Degrees: 1 ♭2 2 ♭3 4 ♯4 5 ♭6 6 7. Minimum fit: 80%.</em></p>
+<p>Ten notes: every pitch except the major 3rd and the ♭7. It is very dense, so only a few closely related chord pairs fit.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>IV,bVI</code></td>
+<td>F (3/3) · G♯ (3/3)</td>
+<td>6/6</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>ii,bVI</code></td>
+<td>Dm (3/3) · G♯ (3/3)</td>
+<td>6/6</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>IV,bVI,bII</code></td>
+<td>F (3/3) · G♯ (3/3) · C♯ (3/3)</td>
+<td>9/9</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="minor-blues-min-blues">Minor blues (Min Blues)</h3>
+<p><em>Notes on C: C D♯ F F♯ G A♯. Degrees: 1 ♭3 4 ♭5 5 ♭7. Minimum fit: 80%.</em></p>
+<p>The minor pentatonic with the ♭5 blue note added. It plays over i7-iv7-v7 and minor-blues changes.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>i7,iv7,v7</code></td>
+<td>Cm7 (4/4) · Fm7 (3/4) · Gm7 (3/4)</td>
+<td>10/12</td>
+<td>83.3%</td>
+<td>G♯ in Fm7; D in Gm7</td>
+</tr>
+<tr>
+<td><code>i7,iv7</code></td>
+<td>Cm7 (4/4) · Fm7 (3/4)</td>
+<td>7/8</td>
+<td>87.5%</td>
+<td>G♯ in Fm7</td>
+</tr>
+<tr>
+<td><code>i7,iv7,i7,v7</code></td>
+<td>Cm7 (4/4) · Fm7 (3/4) · Cm7 (4/4) · Gm7 (3/4)</td>
+<td>14/16</td>
+<td>87.5%</td>
+<td>G♯ in Fm7; D in Gm7</td>
+</tr>
+<tr>
+<td><code>i7,bIII</code></td>
+<td>Cm7 (4/4) · D♯ (3/3)</td>
+<td>7/7</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+</div><h3 id="major-blues-maj-blues">Major blues (Maj Blues)</h3>
+<p><em>Notes on C: C D D♯ E G A. Degrees: 1 2 ♭3 3 5 6. Minimum fit: 80%.</em></p>
+<p>The major pentatonic with the ♭3 blue note added. It plays over I-vi style changes and major-blues phrases.</p>
+<div aria-label="Scrollable table" class="table-scroll" role="region" tabindex="0"><table>
+<thead>
+<tr>
+<th>Formula</th>
+<th>Chords in C (tones in scale)</th>
+<th>Covered / total</th>
+<th>Match</th>
+<th>Outside the scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>I,vi</code></td>
+<td>C (3/3) · Am (3/3)</td>
+<td>6/6</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>I,vi7</code></td>
+<td>C (3/3) · Am7 (4/4)</td>
+<td>7/7</td>
+<td>100%</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>I,vi,IV</code></td>
+<td>C (3/3) · Am (3/3) · F (2/3)</td>
+<td>8/9</td>
+<td>88.9%</td>
+<td>F in F</td>
+</tr>
+</tbody>
+</table>
+</div><h2 id="7-notes">7. Notes</h2>
+<ul>
+<li><strong>Custom progressions</strong> use the same rules: a formula that exactly matches a table entry gets the table's scale, anything else goes through the fallback search. Table matching is on the exact formula text, so <code>I,IV,V</code> and <code>I,IV,V,I</code> are different entries.</li>
+<li><strong>Where the data lives.</strong> Presets are <code>CoreConstants.Progression.presetFormulas</code>, the table is <code>CoreConstants.Scale.popularProgressions</code>, scale intervals are in <code>CoreConstants.Scale</code>, and the selection logic is <code>ScaleHint</code>.</li>
+<li><strong>Chord tones above the octave.</strong> A ♭9 is counted as its pitch class (♭2), so it is covered by any scale that contains the ♭2.</li>
+<li><strong>Keeping this document current.</strong> After changing a preset, the table or a scale, update the matching rows; <code>ProgressionDocTests</code> reports which rows differ.</li>
+</ul>
+</main>
+<footer>
+  <p><a href="index.html">Home</a> · <a href="support.html">Support</a> ·
+  <a href="privacy-policy.html">Privacy Policy</a></p>
+</footer>
+</body>
+</html>
